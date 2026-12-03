@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Меню{% endblock %}
+{% block content %}
+<h1>Меню</h1>
+<table>
+  <tr><th>Название</th><th>Размер</th><th>Цена</th></tr>
+  {% for i in items %}<tr><td>{{ i[1] }}</td><td>{{ i[2] }}</td><td>{{ '%.0f' % i[3] }} ₽</td></tr>{% endfor %}
+</table>
+{% endblock %}

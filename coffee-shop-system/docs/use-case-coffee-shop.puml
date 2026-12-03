@@ -1,0 +1,22 @@
+@startuml
+left to right direction
+actor "Клиент" as client
+actor "Бариста" as barista
+actor "Администратор" as admin
+
+rectangle "Информационная система кофейни" {
+  usecase "Просмотреть меню" as UC1
+  usecase "Оформить заказ" as UC2
+  usecase "Оплатить заказ" as UC3
+  usecase "Принять и приготовить заказ" as UC4
+  usecase "Управлять меню" as UC5
+  usecase "Просмотреть отчёт о продажах" as UC6
+}
+
+client --> UC1
+client --> UC2
+client --> UC3
+barista --> UC4
+admin --> UC5
+admin --> UC6
+@enduml

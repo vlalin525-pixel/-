@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Заказы{% endblock %}
+{% block content %}
+<h1>Заказы</h1>
+<p><a class="btn" href="/orders/new">Новый заказ</a></p>
+<table>
+  <tr><th>№</th><th>Клиент</th><th>Дата</th><th>Сумма</th><th>Статус</th></tr>
+  {% for o in orders %}
+  <tr><td>{{ o[0] }}</td><td>{{ o[1] }}</td><td>{{ o[2] }}</td><td>{{ '%.0f' % o[3] }} ₽</td><td>{{ o[4] }}</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

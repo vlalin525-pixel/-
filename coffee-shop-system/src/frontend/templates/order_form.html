@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Новый заказ{% endblock %}
+{% block content %}
+<h1>Новый заказ</h1>
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+<form method="POST" action="/orders/new">
+  <div><select name="client_id" required>
+    {% for c in clients %}<option value="{{ c[0] }}">{{ c[1] }}</option>{% endfor %}
+  </select></div>
+  <div><select name="menu_item_id" required>
+    {% for i in items %}<option value="{{ i[0] }}">{{ i[1] }}, {{ i[2] }} — {{ '%.0f' % i[3] }} ₽</option>{% endfor %}
+  </select></div>
+  <div><input name="quantity" type="number" min="1" max="20" value="1" required></div>
+  <div><input name="notes" maxlength="100" placeholder="Пожелания (например, овсяное молоко)"></div>
+  <button type="submit">Оформить заказ</button>
+  <a href="/orders">Отмена</a>
+</form>
+{% endblock %}

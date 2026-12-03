@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Изменить клиента' if client else 'Добавить клиента' }}{% endblock %}
+{% block content %}
+<h1>{{ 'Изменить клиента' if client else 'Добавить клиента' }}</h1>
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+<form method="POST" action="{{ '/edit_client/%d' % client[0] if client else '/add_client' }}">
+  {% if client %}<input type="hidden" name="id" value="{{ client[0] }}">{% endif %}
+  <div><input name="fio" placeholder="ФИО" value="{{ client[1] if client else '' }}" required></div>
+  <div><input name="phone" placeholder="Телефон" value="{{ client[2] if client else '' }}" required></div>
+  <button type="submit">{{ 'Сохранить' if client else 'Добавить' }}</button>
+  <a href="/clients">Отмена</a>
+</form>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Администратор{% endblock %}
+{% block content %}
+<h1>Панель администратора</h1>
+<p>Клиентов: {{ stats.clients }}</p>
+<p>Заказов: {{ stats.orders }}</p>
+<p>Сумма заказов: {{ '%.0f' % stats.total }} ₽</p>
+{% endblock %}

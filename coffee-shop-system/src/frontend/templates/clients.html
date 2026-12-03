@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Клиенты{% endblock %}
+{% block content %}
+<h1>Клиенты</h1>
+<p><a class="btn" href="/add_client">Добавить клиента</a></p>
+<table>
+  <tr><th>ID</th><th>ФИО</th><th>Телефон</th><th>Действия</th></tr>
+  {% for c in clients %}
+  <tr>
+    <td>{{ c[0] }}</td><td>{{ c[1] }}</td><td>{{ c[2] }}</td>
+    <td>
+      {% if session.get('role') == 'admin' %}
+      <a href="/edit_client/{{ c[0] }}">Изменить</a>
+      <form class="inline" method="POST" action="/delete_client/{{ c[0] }}"
+            onsubmit="return confirm('Удалить клиента?')">
+        <button type="submit">Удалить</button>
+      </form>
+      {% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}
